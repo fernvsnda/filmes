@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineFamiliar – Sobre Nós</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 25px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      transition: background-color 0.5s ease;
+    }
+    header.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+    h1 { font-size: 2rem; color: #e50914; cursor: default; }
+    nav a {
+      margin-left: 20px; color: #fff; text-decoration: none;
+      font-size: 1rem; transition: color 0.3s;
+    }
+    nav a:hover { color: #e5e5e5; }
+
+    main {
+      padding-top: 120px;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+
+    .about-text {
+      line-height: 1.7;
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-top: 20px;
+    }
+
+    footer {
+      padding: 15px 40px;
+      text-align: center;
+      background-color: #0f0f0f;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 600px) {
+      nav a { font-size: 0.9rem; margin-left: 12px; }
+      .section-header { font-size: 1.4rem; }
+      .about-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>CineFamiliar</h1>
+    <nav>
+        <a href="html1.html">Início</a>
+        <a href="html2.html">Filmes</a>
+        <a href="html3.html">Ingressos</a>
+        <a href="html4.html">Sobre</a>
+        <a href="html5.html">Contato</a>
+      </nav>
+  </header>
+
+  <main>
+    <div class="section-header">Sobre Nós</div>
+
+    <div class="about-text">
+      <p>O <strong>CineFamiliar</strong> nasceu com o propósito de transformar a experiência de ir ao cinema em algo mais acolhedor, divertido e memorável para todas as idades.</p>
+
+      <p>Com uma curadoria especial de filmes para toda a família, buscamos oferecer conforto, segurança e tecnologia de ponta em todas as nossas salas. Amamos cinema e acreditamos no poder que boas histórias têm de unir pessoas, provocar emoções e criar memórias inesquecíveis.</p>
+
+      <p>Além dos filmes, o CineFamiliar também promove eventos especiais, sessões temáticas e festivais culturais para aproximar ainda mais a sétima arte do nosso público.</p>
+
+      <p>Seja bem-vindo ao nosso universo cinematográfico. Esperamos que cada visita seja tão especial quanto os filmes que exibimos!</p>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 CineFamiliar. Todos os direitos reservados.</footer>
+
+  <script>
+    // Muda background do header ao rolar
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>

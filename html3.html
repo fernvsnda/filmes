@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineFamiliar – Ingressos</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 25px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      transition: background-color 0.5s ease;
+    }
+    header.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+    h1 { font-size: 2rem; color: #e50914; cursor: default; }
+    nav a {
+      margin-left: 20px; color: #fff; text-decoration: none;
+      font-size: 1rem; transition: color 0.3s;
+    }
+    nav a:hover { color: #e5e5e5; }
+
+    main { padding-top: 120px; padding: 40px; }
+
+    .section-header {
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+
+    .ticket-card {
+      background-color: #1a1a1a;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .ticket-card h2 { font-size: 1.5rem; color: #e50914; }
+    .ticket-card p { font-size: 1rem; color: #ddd; }
+    .ticket-card button {
+      align-self: flex-start;
+      padding: 10px 18px;
+      border: none;
+      background-color: #e50914;
+      color: #fff;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .ticket-card button:hover {
+      background-color: #b00610;
+    }
+
+    footer {
+      padding: 15px 40px;
+      text-align: center;
+      background-color: #0f0f0f;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 600px) {
+      nav a { font-size: 0.9rem; margin-left: 12px; }
+      .section-header { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>CineFamiliar</h1>
+    <nav>
+      <a href="html1.html">Início</a>
+      <a href="html2.html">Filmes</a>
+      <a href="html3.html">Ingressos</a>
+      <a href="html4.html">Sobre</a>
+      <a href="html5.html">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-header">Compra de Ingressos</div>
+
+    <div class="ticket-card">
+      <h2>Missão Explosiva 5</h2>
+      <p><strong>Sessões:</strong> 14:00 | 17:30 | 21:00</p>
+      <p><strong>Sala:</strong> 1 (IMAX)</p>
+      <p><strong>Preço:</strong> R$ 28,00 (meia: R$ 14,00)</p>
+      <button>Comprar Ingresso</button>
+    </div>
+
+    <div class="ticket-card">
+      <h2>Amor nas Estrelas</h2>
+      <p><strong>Sessões:</strong> 13:30 | 16:45 | 20:15</p>
+      <p><strong>Sala:</strong> 2 (Convencional)</p>
+      <p><strong>Preço:</strong> R$ 22,00 (meia: R$ 11,00)</p>
+      <button>Comprar Ingresso</button>
+    </div>
+
+    <div class="ticket-card">
+      <h2>O Reino dos Sonhos</h2>
+      <p><strong>Sessões:</strong> 12:00 | 15:15 | 18:30</p>
+      <p><strong>Sala:</strong> 3 (3D)</p>
+      <p><strong>Preço:</strong> R$ 26,00 (meia: R$ 13,00)</p>
+      <button>Comprar Ingresso</button>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 CineFamiliar. Todos os direitos reservados.</footer>
+
+  <script>
+    // Muda background do header ao rolar
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>

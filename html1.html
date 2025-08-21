@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineFamiliar – Home</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    /* Header transparente que muda ao rolar */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 25px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      transition: background-color 0.5s ease;
+    }
+    header.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+    h1 { font-size: 2rem; color: #e50914; cursor: default; }
+    nav a {
+      margin-left: 20px; color: #fff; text-decoration: none;
+      font-size: 1rem; transition: color 0.3s;
+    }
+    nav a:hover { color: #e5e5e5; }
+
+    /* Banner envolvente */
+    .banner {
+      position: relative; height: 70vh;
+      background: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1500&q=80')
+                  center/cover no-repeat;
+      display: flex; align-items: flex-end; padding: 0 40px 80px;
+    }
+    .banner::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(15,15,15,0.8) 10%, rgba(15,15,15,0) 60%);
+    }
+    .banner-content {
+      position: relative; max-width: 600px;
+      animation: fadeIn 2s ease-out;
+    }
+    .banner-content h2 { font-size: 3.5rem; margin-bottom: 15px; }
+    .banner-content p { font-size: 1.2rem; line-height: 1.4; opacity: 0.9; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Seções de filmes */
+    section { margin-top: 50px; }
+    .section-header {
+      margin: 0 40px 15px;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.4);
+      display: inline-block; padding: 8px 15px;
+      font-size: 1.5rem; border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex; overflow-x: auto;
+      gap: 14px; padding: 0 40px 30px;
+      scroll-behavior: smooth;
+    }
+    .row::-webkit-scrollbar { height: 8px; }
+    .row::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+    .row::-webkit-scrollbar-track { background: transparent; }
+
+    .movie-card {
+      min-width: 180px; height: 260px;
+      border-radius: 5px; overflow: hidden;
+      position: relative; cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .movie-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+    .movie-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(229,9,20,0.6);
+    }
+    .movie-card:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .spacer { height: 120px; }
+    footer {
+      padding: 15px 40px; text-align: center;
+      background-color: #0f0f0f;
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .banner-content h2 { font-size: 2.5rem; }
+      .banner-content p { font-size: 1rem; }
+      nav a { font-size: 0.9rem; margin-left: 12px; }
+      .section-header { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>CineFamiliar</h1>
+    <nav>
+      <a href="html1.html">Início</a>
+      <a href="html2.html">Filmes</a>
+      <a href="html3.html">Ingressos</a>
+      <a href="html4.html">Sobre</a>
+      <a href="html5.html">Contato</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <div class="banner-content">
+      <h2>Destaque: Aventura Épica</h2>
+      <p>Coragem, magia e mundos desconhecidos. Uma jornada cinematográfica que emociona do início ao fim.</p>
+    </div>
+  </section>
+
+  <!-- Seção 1 -->
+  <section>
+    <div class="section-header">Últimos Lançamentos</div>
+    <div class="row">
+      <div class="movie-card"><img src="img/oi.jpg" alt="Lançamento 1"></div>
+      <div class="movie-card"><img src="img/oii.jpg" alt="Lançamento 2"></div>
+      <div class="movie-card"><img src="img/oiii.jpg" alt="Lançamento 3"></div>
+      <div class="movie-card"><img src="img/oiiiii.jpg" alt="Lançamento 4"></div>
+      <div class="movie-card"><img src="img/oiiiiiii.jpg" alt="Lançamento 5"></div>
+    </div>
+  </section>
+
+  <!-- Seção 2 -->
+  <section>
+    <div class="section-header">Comédias</div>
+    <div class="row">
+      <div class="movie-card"><img src="img/co.jpg" alt="Comédia 1"></div>
+      <div class="movie-card"><img src="img/coo.jpg" alt="Comédia 2"></div>
+      <div class="movie-card"><img src="img/cooo.jpg" alt="Comédia 3"></div>
+      <div class="movie-card"><img src="img/coooo.jpg" alt="Comédia 4"></div>
+      <div class="movie-card"><img src="img/cooooo.jpg" alt="Comédia 5"></div>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+  <footer>&copy; 2025 CineFamiliar. Todos os direitos reservados.</footer>
+
+  <script>
+    // Muda background do header ao rolar
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>
+

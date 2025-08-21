@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineFamiliar – Contato</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 25px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      transition: background-color 0.5s ease;
+    }
+    header.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+    h1 { font-size: 2rem; color: #e50914; cursor: default; }
+    nav a {
+      margin-left: 20px; color: #fff; text-decoration: none;
+      font-size: 1rem; transition: color 0.3s;
+    }
+    nav a:hover { color: #e5e5e5; }
+
+    main {
+      padding-top: 120px;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+
+    .contact-info {
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-top: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 15px;
+    }
+
+    .contact-form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      height: 120px;
+    }
+
+    .contact-form button {
+      width: fit-content;
+      padding: 10px 20px;
+      background-color: #e50914;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #b00610;
+    }
+
+    footer {
+      padding: 15px 40px;
+      text-align: center;
+      background-color: #0f0f0f;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 600px) {
+      nav a { font-size: 0.9rem; margin-left: 12px; }
+      .section-header { font-size: 1.4rem; }
+      .contact-info, .contact-form input, .contact-form textarea { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>CineFamiliar</h1>
+    <nav>
+        <a href="html1.html">Início</a>
+        <a href="html2.html">Filmes</a>
+        <a href="html3.html">Ingressos</a>
+        <a href="html4.html">Sobre</a>
+        <a href="html5.html">Contato</a>
+      </nav>
+  </header>
+
+  <main>
+    <div class="section-header">Fale Conosco</div>
+
+    <div class="contact-info">
+      <p><strong>Email:</strong> atendimento@cinefamiliar.com.br</p>
+      <p><strong>Telefone:</strong> (11) 4002-8922</p>
+      <p><strong>Endereço:</strong> Av. das Estrelas, 123 – Centro, São Paulo – SP</p>
+    </div>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Seu nome" required />
+      <input type="email" placeholder="Seu e-mail" required />
+      <textarea placeholder="Sua mensagem..." required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <footer>&copy; 2025 CineFamiliar. Todos os direitos reservados.</footer>
+
+  <script>
+    // Muda background do header ao rolar
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>
